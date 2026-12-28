@@ -1,0 +1,58 @@
+{
+  "id": "stage-1",
+  "name": "First Taps",
+  "intro": "Two homes have just been built, and neither has any plumbing.",
+  "map": [
+    "t0t1T1",
+    "0t0111",
+    "000000",
+    "t00000",
+    "0t0000",
+    "000000"
+  ],
+  "sources": [
+    { "name": "Clear Spring", "x": 0, "y": 2, "facing": 1, "flow": 12, "dirty": false }
+  ],
+  "outlets": [
+    { "name": "Sewage Works", "x": 0, "y": 5, "facing": 1 }
+  ],
+  "buildings": [
+    { "id": "alder", "name": "Alder House", "look": "townhouse", "x": 3, "y": 3, "need": 6 },
+    { "id": "bramble", "name": "Bramble Cottage", "look": "cottage", "x": 5, "y": 5, "need": 3 }
+  ],
+  "pieces": ["straight", "corner", "splitter", "merger"],
+  "budget": 130,
+  "stars": { "two": 110, "three": 90 },
+  "tutorial": [
+    {
+      "title": "Lay a pipe",
+      "text": "Clear Spring is the blue pool on the left. Choose Straight pipe, then click the tile beside its spout.",
+      "goal": { "type": "placed", "network": "water", "piece": "straight" }
+    },
+    {
+      "title": "Share the water",
+      "text": "Two homes, one spring. Run the pipe along to a Splitter: water goes in the back and is shared equally between the outputs you connect.",
+      "goal": { "type": "placed", "network": "water", "piece": "splitter" }
+    },
+    {
+      "title": "Turn corners",
+      "text": "Aim one output straight at Alder House. Use Corner pipes to lead the other to Bramble Cottage. Click a piece again to rotate it.",
+      "goal": { "type": "waterOk", "buildings": 2 }
+    },
+    {
+      "title": "Now the sewage",
+      "text": "Clean water is sorted! Sewage uses its own striped pipes under the ground. Open the Sewage tab and start a pipe next to a home.",
+      "goal": { "type": "placed", "network": "sewage", "piece": "straight" }
+    },
+    {
+      "title": "Join them up",
+      "text": "The sewage works has only one opening, so join both homes’ sewage with a Merger. Everything leaves by its arrow.",
+      "goal": { "type": "sewageOk", "buildings": 2 }
+    },
+    {
+      "title": "Try it out",
+      "text": "Press Turn on water and watch it flow. If a building is unhappy, it will tell you why.",
+      "goal": { "type": "ran" }
+    }
+  ]
+}
