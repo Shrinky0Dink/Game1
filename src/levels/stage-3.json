@@ -1,0 +1,50 @@
+{
+  "id": "stage-3",
+  "name": "Muddy Waters",
+  "intro": "A school and a café need more than the spring can give. There’s a river, but it’s muddy.",
+  "map": [
+    "t0t1T111T",
+    "0t0111111",
+    "000000000",
+    "t00000000",
+    "0t0000000",
+    "000000000",
+    "r00000000",
+    "t00000000",
+    "tt0r00000"
+  ],
+  "sources": [
+    { "name": "Clear Spring", "x": 0, "y": 2, "facing": 1, "flow": 12, "dirty": false },
+    { "name": "Muddy River", "x": 8, "y": 8, "facing": 0, "flow": 16, "dirty": true }
+  ],
+  "outlets": [
+    { "name": "Sewage Works", "x": 0, "y": 5, "facing": 1 }
+  ],
+  "buildings": [
+    { "id": "alder", "name": "Alder House", "look": "townhouse", "x": 3, "y": 3, "need": 6 },
+    { "id": "bramble", "name": "Bramble Cottage", "look": "cottage", "x": 5, "y": 5, "need": 3 },
+    { "id": "crest", "name": "Crest Cottage", "look": "cottage", "x": 6, "y": 1, "need": 3 },
+    { "id": "school", "name": "Dell School", "look": "school", "x": 5, "y": 7, "need": 6 },
+    { "id": "cafe", "name": "Eagle Café", "look": "cafe", "x": 8, "y": 1, "need": 6 }
+  ],
+  "pieces": ["straight", "corner", "splitter", "merger", "filter", "pump"],
+  "budget": 450,
+  "stars": { "two": 415, "three": 380 },
+  "tutorial": [
+    {
+      "title": "Clean the river",
+      "text": "Muddy River gives plenty of water, but it’s dirty (green with dots). Put a Filter plant on its pipe to make it clean.",
+      "goal": { "type": "placed", "network": "water", "piece": "filter" }
+    },
+    {
+      "title": "Filters cost flow",
+      "text": "Only three quarters gets through a filter: 16 in, 12 out. That is exactly enough for the school and the café. Filter first, then split, so you only pay for one.",
+      "goal": { "type": "waterOk", "buildings": 5 }
+    },
+    {
+      "title": "Last connections",
+      "text": "Now give the school and the café a way out for their sewage. A Merger can take three pipes at once.",
+      "goal": { "type": "sewageOk", "buildings": 5 }
+    }
+  ]
+}

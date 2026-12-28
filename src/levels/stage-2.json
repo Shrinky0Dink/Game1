@@ -1,0 +1,49 @@
+{
+  "id": "stage-2",
+  "name": "Up the Hill",
+  "intro": "Crest Cottage has a lovely view, but water won’t climb up there by itself.",
+  "map": [
+    "t0t1T111",
+    "0t011111",
+    "00000000",
+    "t0000000",
+    "0t000000",
+    "00000000",
+    "r0000000"
+  ],
+  "sources": [
+    { "name": "Clear Spring", "x": 0, "y": 2, "facing": 1, "flow": 12, "dirty": false }
+  ],
+  "outlets": [
+    { "name": "Sewage Works", "x": 0, "y": 5, "facing": 1 }
+  ],
+  "buildings": [
+    { "id": "alder", "name": "Alder House", "look": "townhouse", "x": 3, "y": 3, "need": 6 },
+    { "id": "bramble", "name": "Bramble Cottage", "look": "cottage", "x": 5, "y": 5, "need": 3 },
+    { "id": "crest", "name": "Crest Cottage", "look": "cottage", "x": 6, "y": 1, "need": 3 }
+  ],
+  "pieces": ["straight", "corner", "splitter", "merger", "pump"],
+  "budget": 260,
+  "stars": { "two": 230, "three": 200 },
+  "tutorial": [
+    {
+      "title": "Your pipes are still here",
+      "text": "The town grew, and so did your budget. Reuse what you have. Deleting a piece gives back its full price."
+    },
+    {
+      "title": "Pumps push uphill",
+      "text": "Water can’t climb a step alone. Put a Pump on the low tile right before the hill, with its arrow pointing at the hill.",
+      "goal": { "type": "placed", "network": "water", "piece": "pump" }
+    },
+    {
+      "title": "Mind the shares",
+      "text": "The number on a building is the water it needs. Alder House needs 6, so an equal three-way split of 12 is not enough. Try one splitter after another.",
+      "goal": { "type": "waterOk", "buildings": 3 }
+    },
+    {
+      "title": "Downhill is free",
+      "text": "Sewage runs downhill without a pump. Bring Crest Cottage’s sewage down to join the others.",
+      "goal": { "type": "sewageOk", "buildings": 3 }
+    }
+  ]
+}
